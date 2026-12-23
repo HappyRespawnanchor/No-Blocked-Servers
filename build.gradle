@@ -208,7 +208,15 @@ publishing {
     }
 }
 
+configurations.named('compileClasspath').configure {
+    attributes {
+        attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 17)
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = '16'
+    targetCompatibility = '16'
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
