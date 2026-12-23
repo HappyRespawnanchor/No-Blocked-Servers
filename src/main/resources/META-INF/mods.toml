@@ -1,17 +1,17 @@
 modLoader = "javafml"
-loaderVersion = "${forge_loader_version_range}"
-license = "${license}"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
 issueTrackerURL = "https://github.com/HappyRespawnanchor/No-Blocked-Servers/issues"
 clientSideOnly = true
 
 [[mods]]
 modId = "${mod_id}"
-version = "${version}"
+version = "${mod_version}"
 displayName = "${mod_name}"
 displayURL = "https://github.com/HappyRespawnanchor/No-Blocked-Servers"
 logoFile = "${mod_id}.png"
 authors = "${mod_author}"
-description = '''${description}'''
+description = '''${mod_description}'''
 
 [[dependencies.${mod_id}]]
 modId = "forge"
