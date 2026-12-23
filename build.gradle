@@ -56,7 +56,11 @@ subprojects {
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
+        if (project.name != 'neoforge') {
+            it.sourceCompatibility = '16'
+            it.targetCompatibility = '16'
+        }
+        it.options.encoding = 'UTF-8'
     }
 
     // Configure Maven publishing.
