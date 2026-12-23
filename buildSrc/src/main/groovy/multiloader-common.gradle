@@ -4,7 +4,7 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_id}-${project.name}-${minecraft_version}"
+    archivesName = "${mod_id}-${project.name}"
 }
 
 java {
@@ -15,7 +15,6 @@ java {
 
 repositories {
     mavenCentral()
-    // https://docs.gradle.org/current/userguide/declaring_repositories.html#declaring_content_exclusively_found_in_one_repository
     exclusiveContent {
         forRepository {
             maven {
@@ -57,21 +56,26 @@ jar {
 
 processResources {
     var expandProps = [
-            'version'                      : version,
-            'group'                        : project.group, //Else we target the task's group.
-            'minecraft_version'            : minecraft_version,
-            'minecraft_version_range'      : minecraft_version_range,
-            'fabric_version'               : fabric_version,
-            'fabric_loader_version'        : fabric_loader_version,
-            'mod_name'                     : mod_name,
-            'mod_author'                   : mod_author,
-            'mod_id'                       : mod_id,
-            'license'                      : license,
-            'description'                  : project.description,
-            'neoforge_version'             : neoforge_version,
-            'neoforge_loader_version_range': neoforge_loader_version_range,
-            'credits'                      : credits,
-            'java_version'                 : java_version
+            'version'                        : version,
+            'group'                          : project.group,
+            'minecraft_version'              : minecraft_version,
+            'minecraft_version_range'        : minecraft_version_range,
+            'fabric_loader_version'          : fabric_loader_version,
+            'fabric_loader_version_range'    : fabric_loader_version_range,
+            'fabric_minecraft_version_range' : fabric_minecraft_version_range,
+            'mod_name'                       : mod_name,
+            'mod_author'                     : mod_author,
+            'mod_id'                         : mod_id,
+            'license'                        : license,
+            'description'                    : project.description,
+            'neoforge_version'               : neoforge_version,
+            'neoforge_loader_version_range'  : neoforge_loader_version_range,
+            'neoforge_version_range'         : neoforge_version_range,
+            'forge_version'                  : forge_version,
+            'forge_loader_version_range'     : forge_loader_version_range,
+            'forge_version_range'            : forge_version_range,
+            'credits'                        : credits,
+            'java_version'                   : java_version
     ]
 
     var jsonExpandProps = expandProps.collectEntries {

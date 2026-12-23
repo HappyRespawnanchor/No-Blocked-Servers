@@ -1,17 +1,34 @@
 package com.happyrespawnanchor.noblockedservers.mixin;
 
-import com.mojang.patchy.BlockedServers;
+import net.minecraft.client.multiplayer.resolver.AddressCheck;
+import net.minecraft.client.multiplayer.resolver.ResolvedServerAddress;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.client.multiplayer.resolver.ServerNameResolver;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(BlockedServers.class)
+@Mixin(ServerNameResolver.class)
 public abstract class ServerNameResolverMixin {
-    @Inject(method = "isBlockedServerHostName", at = @At(value = "HEAD"), cancellable = true)
-    private void redirectBlockedServerHostName(String server, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(false);
+    @Redirect(
+            method = "resolveAddress",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/multiplayer/resolver/AddressCheck;isAllowed(Lnet/minecraft/client/multiplayer/resolver/ServerAddress;)Z"
+            )
+    )
+    private boolean redirectIsAllowed(AddressCheck addressCheck, ServerAddress address) {
+        return true;
     }
 
+    @Redirect(
+            method = "resolveAddress",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/multiplayer/resolver/AddressCheck;isAllowed(Lnet/minecraft/client/multiplayer/resolver/ResolvedServerAddress;)Z"
+            )
+    )
+    private boolean redirectIsAllowed(AddressCheck addressCheck, ResolvedServerAddress address) {
+        return true;
+    }
 }
-

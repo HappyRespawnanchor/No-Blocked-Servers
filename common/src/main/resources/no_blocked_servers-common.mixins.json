@@ -2,8 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.happyrespawnanchor.noblockedservers.mixin",
-  "refmap": "${mod_id}.refmap.json",
-  "compatibilityLevel": "JAVA_18",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [],
   "client": [
     "ServerNameResolverMixin"
@@ -13,4 +12,3 @@
     "defaultRequire": 1
   }
 }
-
