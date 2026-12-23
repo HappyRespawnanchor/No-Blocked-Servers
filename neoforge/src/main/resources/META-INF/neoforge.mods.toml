@@ -18,16 +18,16 @@ logoFile = "no_blocked_server_logo.png"
 [[dependencies.no_blocked_servers]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.0,)"
+versionRange = "[21.0,26.1)"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"
 
 [[dependencies.no_blocked_servers]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21,)"
+versionRange = "[1.21,1.22)"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"
 
 [[mixins]]
 config = "no_blocked_servers-common.mixins.json"
